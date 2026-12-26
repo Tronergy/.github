@@ -11,7 +11,7 @@ We rent out TRON energy, so that a USDT (TRC-20) transfer burns less TRX. Our AP
 You pay with one TRX transfer from your own wallet. There are three ways to start:
 
 - **Link:** `https://dash.tronergy.io/buy#from=SENDER&to=RECEIVER`, with the wallet that sends the USDT and the address that receives it. The shop chooses the size and shows the price.
-- **Any AI assistant that opens web pages:** give it [docs.tronergy.io/order](https://docs.tronergy.io/order) and your two addresses.
+- **Any AI assistant that opens web pages:** say "Open https://docs.tronergy.io/docs/api/pricing , follow its link to docs.tronergy.io/order and help me order energy", and add your two addresses.
 - **ChatGPT, Claude and other apps, if your plan lets you add an MCP server:** add `https://docs.tronergy.io/mcp`. Its tool `create_energy_order` creates an unpaid order in the chat, with the exact amount and a payment page. [How to connect](https://docs.tronergy.io/docs/guides/order-in-chat)
 
 Pay the exact amount, only once, and not from an exchange. Wait until the energy is there, then send the USDT. We never ask for a private key or a seed phrase.
