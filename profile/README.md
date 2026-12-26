@@ -1,8 +1,22 @@
 ## Tronergy
 
-TRON energy rental and USDT (TRC-20) transfers from wallets that hold no TRX.
+We rent out TRON energy, so that a USDT (TRC-20) transfer burns less TRX. Our API also relays USDT transfers that you sign in a wallet without TRX.
+
+**What does a USDT transfer burn without energy?** 6.4285 TRX if the recipient holds USDT, because it needs 64,285 energy. 13.0285 TRX if the recipient holds none, because it needs 130,285. Bandwidth adds up to 0.345 TRX. We read these numbers from TRON blocks on 26 December 2026. Energy is sold in rounded sizes, 65,000 and 131,000. To check your own transfer on a public node, run `npx tron-usdt-fee RECIPIENT`.
 
 **[tronergy.io](https://tronergy.io)** · [Buy energy without an account](https://dash.tronergy.io/buy) · [Documentation](https://docs.tronergy.io) · [Live price](https://tronergy.io/price)
+
+### Order TRON energy without an account, also in an AI chat
+
+You pay with one TRX transfer from your own wallet. There are three ways to start:
+
+- **Link:** `https://dash.tronergy.io/buy#from=SENDER&to=RECEIVER`, with the wallet that sends the USDT and the address that receives it. The shop chooses the size and shows the price.
+- **Any AI assistant that opens web pages:** give it [docs.tronergy.io/order](https://docs.tronergy.io/order) and your two addresses.
+- **ChatGPT, Claude and other apps, if your plan lets you add an MCP server:** add `https://docs.tronergy.io/mcp`. Its tool `create_energy_order` creates an unpaid order in the chat, with the exact amount and a payment page. [How to connect](https://docs.tronergy.io/docs/guides/order-in-chat)
+
+Pay the exact amount, only once, and not from an exchange. Wait until the energy is there, then send the USDT. We never ask for a private key or a seed phrase.
+
+Read more: [how to order with an AI assistant](https://tronergy.io/order-energy-with-ai), [what a USDT transfer costs](https://tronergy.io/usdt-trc20-fee), [is Tronergy safe?](https://tronergy.io/is-tronergy-safe)
 
 ### Free tools for TRON developers
 
