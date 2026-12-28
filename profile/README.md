@@ -28,5 +28,7 @@ Read more: [how to order with an AI assistant](https://tronergy.io/order-energy-
 | [tron-mock-node](https://github.com/Tronergy/tron-mock-node) | A local TRON node for tests, without a testnet |
 | [tron-permissions](https://github.com/Tronergy/tron-permissions) | Encode, compare and check account permissions before you sign |
 | [tron-tx-verdict](https://github.com/Tronergy/tron-tx-verdict) | Did a payment really arrive, and is it safe to send it again? |
+| [tron-energy-price-history](https://github.com/Tronergy/tron-energy-price-history) | Our hourly energy prices as CSV, open data |
+| [tron-energy-mcp](https://github.com/Tronergy/tron-energy-mcp) | Read the price and order energy in an AI chat |
 
-The free tools need no account. `tron-usdt-fee` and the SDKs read our public price; the other four never call our servers. These are not official TRON or Tether projects.
+The free tools need no account. `tron-usdt-fee`, the SDKs, the price history and the MCP server use our servers; the other four never call them. These are not official TRON or Tether projects.
