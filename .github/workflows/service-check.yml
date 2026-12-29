@@ -1,0 +1,43 @@
+# Asks our own dashboard from outside every 15 minutes whether it and its alerts work.
+# It writes to our staff chat only when the state changes.
+name: Service check
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions:
+  actions: read
+concurrency: { group: service-check }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Ask three times, one minute apart
+        id: ask
+        run: |
+          for try in 1 2 3; do
+            code=$(curl -s -m 20 -o /dev/null -w '%{http_code}' https://dash.tronergy.io/api/ops_bot/health || true)
+            echo "try $try: $code"
+            [ "$code" = 200 ] && exit 0
+            [ $try = 3 ] || sleep 60
+          done
+          exit 1
+      - name: Tell the staff chat when the state changed
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ secrets.STAFF_BOT_TOKEN }}
+          CHAT: ${{ secrets.STAFF_CHAT_ID }}
+          NOW: ${{ steps.ask.outcome }}
+        run: |
+          before=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/service-check.yml/runs?status=completed&per_page=1" -q '.workflow_runs[0].conclusion // "success"')
+          [ "$before" = failure ] || before=success
+          echo "before: $before, now: $NOW"
+          [ "$before" = "$NOW" ] && exit 0
+          if [ "$NOW" = failure ]; then
+            text=$'🔴 The dashboard or its alerts do not answer\nChecked 3 times from outside. Orders and the shop may be stopped.\nDo now: open the dashboard. If it does not load, restart the dashboard service in Railway.'
+          else
+            text='✅ The dashboard and its alerts answer again.'
+          fi
+          curl -sS -m 20 -o /dev/null -w 'message: %{http_code}\n' "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" --data-urlencode "text=$text"
