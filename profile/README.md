@@ -29,7 +29,9 @@ Read more: [how to order with an AI assistant](https://tronergy.io/order-energy-
 | [tron-permissions](https://github.com/Tronergy/tron-permissions) | Encode, compare and check account permissions before you sign |
 | [tron-tx-verdict](https://github.com/Tronergy/tron-tx-verdict) | Did a payment really arrive, and is it safe to send it again? |
 | [tron-energy-price-history](https://github.com/Tronergy/tron-energy-price-history) | Our hourly energy prices as CSV, open data |
+| [usdt-trc20-payout-bot](https://github.com/Tronergy/usdt-trc20-payout-bot) | Telegram bot for USDT payouts: you approve, it rents the energy and sends once |
+| [dify-tron-usdt](https://github.com/Tronergy/dify-tron-usdt) | Two Dify workflows: why a transfer burned TRX, and what a USDT transfer costs. 中文说明 |
 | [shkeeper-tron-energy](https://github.com/Tronergy/shkeeper-tron-energy) | SHKeeper module: rent energy before each USDT sweep and payout. На русском: [README](https://github.com/Tronergy/shkeeper-tron-energy/blob/main/README.ru.md) |
 | [tron-energy-mcp](https://github.com/Tronergy/tron-energy-mcp) | Read the price and order energy in an AI chat |
 
-The free tools need no account, except that `shkeeper-tron-energy` needs an API key. `tron-usdt-fee`, the SDKs, the price history, the SHKeeper module and the MCP server use our servers; the other four never call them. These are not official TRON or Tether projects.
+The free tools need no account, except that `shkeeper-tron-energy` and `usdt-trc20-payout-bot` need an API key. `tron-usdt-fee`, the SDKs, the price history, the SHKeeper module, the payout bot, the Dify workflows and the MCP server use our servers; the other four never call them. These are not official TRON or Tether projects.
