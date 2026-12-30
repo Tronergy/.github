@@ -29,6 +29,7 @@ Read more: [how to order with an AI assistant](https://tronergy.io/order-energy-
 | [tron-permissions](https://github.com/Tronergy/tron-permissions) | Encode, compare and check account permissions before you sign |
 | [tron-tx-verdict](https://github.com/Tronergy/tron-tx-verdict) | Did a payment really arrive, and is it safe to send it again? |
 | [tron-energy-price-history](https://github.com/Tronergy/tron-energy-price-history) | Our hourly energy prices as CSV, open data |
+| [shkeeper-tron-energy](https://github.com/Tronergy/shkeeper-tron-energy) | SHKeeper module: rent energy before each USDT sweep and payout. На русском: [README](https://github.com/Tronergy/shkeeper-tron-energy/blob/main/README.ru.md) |
 | [tron-energy-mcp](https://github.com/Tronergy/tron-energy-mcp) | Read the price and order energy in an AI chat |
 
-The free tools need no account. `tron-usdt-fee`, the SDKs, the price history and the MCP server use our servers; the other four never call them. These are not official TRON or Tether projects.
+The free tools need no account, except that `shkeeper-tron-energy` needs an API key. `tron-usdt-fee`, the SDKs, the price history, the SHKeeper module and the MCP server use our servers; the other four never call them. These are not official TRON or Tether projects.
